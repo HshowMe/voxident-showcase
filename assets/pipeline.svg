@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1222"/><stop offset="1" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DE2C4"/><stop offset="1" stop-color="#7C8CFF"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DE2C4" stop-opacity=".9"/><stop offset="1" stop-color="#7C8CFF" stop-opacity=".9"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7C8CFF"/>
+    </marker>
+    <marker id="art" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2DE2C4"/>
+    </marker>
+    <style>
+      .card{fill:#111A2E;stroke:#263455;stroke-width:1.2}
+      .k{font:600 12px 'JetBrains Mono','SFMono-Regular',Menlo,monospace;letter-spacing:.14em;fill:#2DE2C4}
+      .kv{font:600 12px 'JetBrains Mono','SFMono-Regular',Menlo,monospace;letter-spacing:.14em;fill:#A9B4FF}
+      .t{font-weight:700;font-size:21px;fill:#EEF3FC}
+      .s{font-size:14.5px;fill:#9AA7C4}
+      .m{font:500 12.5px 'JetBrains Mono','SFMono-Regular',Menlo,monospace;fill:#C9D3E8}
+      .pill{fill:#0B1222;stroke:#2B3A5E}
+      .lane{font:600 13px 'JetBrains Mono','SFMono-Regular',Menlo,monospace;letter-spacing:.18em;fill:#6C7A99}
+    </style>
+  </defs>
+  <rect width="1600" height="900" rx="28" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1599" height="899" rx="28" fill="none" stroke="#1E2A45"/>
+
+  <!-- header -->
+  <text x="64" y="78" class="k">VOXIDENT · ANALYSIS PIPELINE</text>
+  <text x="64" y="120" font-weight="700" font-size="34" fill="#F3F6FC" letter-spacing="-.5">From upload to clinician-approved report</text>
+  <text x="64" y="152" class="s" font-size="16">Durable background jobs · separate 2D and CBCT workers · coverage recorded per stage · AI output never overwritten</text>
+
+  <!-- stage 1: ingest -->
+  <g transform="translate(64,210)">
+    <rect class="card" width="250" height="250" rx="18"/>
+    <text x="22" y="38" class="k">01 · INGEST</text>
+    <text x="22" y="70" class="t">Upload &amp; validate</text>
+    <text x="22" y="100" class="s">Byte, pixel &amp; voxel limits</text>
+    <text x="22" y="122" class="s">Archive &amp; DICOM series checks</text>
+    <text x="22" y="144" class="s">Slice gaps, physical geometry</text>
+    <text x="22" y="166" class="s">Original kept + SHA-256</text>
+    <rect class="pill" x="22" y="186" width="96" height="24" rx="12"/><text x="70" y="203" text-anchor="middle" class="m">2D image</text>
+    <rect class="pill" x="126" y="186" width="102" height="24" rx="12"/><text x="177" y="203" text-anchor="middle" class="m">CBCT vol.</text>
+    <text x="22" y="234" class="m" fill="#7E8BA8">optional DICOM via Orthanc</text>
+  </g>
+
+  <!-- stage 2: queue -->
+  <g transform="translate(354,210)">
+    <rect class="card" width="210" height="250" rx="18"/>
+    <text x="22" y="38" class="k">02 · QUEUE</text>
+    <text x="22" y="70" class="t">Durable job</text>
+    <text x="22" y="100" class="s">Persisted before dispatch</text>
+    <text x="22" y="122" class="s">Celery + Redis queues</text>
+    <text x="22" y="144" class="s">Attempt-scoped outputs</text>
+    <text x="22" y="166" class="s">Safe retry from snapshot</text>
+    <rect class="pill" x="22" y="186" width="76" height="24" rx="12"/><text x="60" y="203" text-anchor="middle" class="m">xray2d</text>
+    <rect class="pill" x="106" y="186" width="82" height="24" rx="12"/><text x="147" y="203" text-anchor="middle" class="m">cbct3d</text>
+    <text x="22" y="234" class="m" fill="#7E8BA8">pending → running → done</text>
+  </g>
+
+  <!-- branch lanes -->
+  <text x="606" y="214" class="lane">2D RADIOGRAPH</text>
+  <g transform="translate(604,226)">
+    <rect class="card" width="300" height="160" rx="18"/>
+    <text x="22" y="36" class="k">03A · 2D MODELS</text>
+    <text x="22" y="66" class="t">Teeth &amp; findings</text>
+    <text x="22" y="94" class="s">FDI tooth numbering (instance masks)</text>
+    <text x="22" y="116" class="s">Condition detection, assigned per tooth</text>
+    <text x="22" y="140" class="m" fill="#7E8BA8">Mask R-CNN · research panoramic</text>
+  </g>
+  <text x="606" y="446" class="lane">3D CBCT</text>
+  <g transform="translate(604,458)">
+    <rect class="card" width="300" height="236" rx="18"/>
+    <text x="22" y="36" class="k">03B · 3D MODELS</text>
+    <text x="22" y="66" class="t">Segment &amp; number</text>
+    <text x="22" y="94" class="s">nnU-Net teeth: semantic + instance</text>
+    <text x="22" y="116" class="s">FDI numbering (majority / min-cost)</text>
+    <text x="22" y="138" class="s">Jaw, canal, sinus, pharynx,</text>
+    <text x="22" y="160" class="s">crown, bridge &amp; implant labels</text>
+    <text x="22" y="182" class="s">Physical-grid fusion (LPS mm)</text>
+    <text x="22" y="212" class="m" fill="#7E8BA8">CPU / CUDA profiles · 96³ patches</text>
+  </g>
+
+  <!-- stage 4: structured result -->
+  <g transform="translate(944,300)">
+    <rect class="card" width="270" height="300" rx="18"/>
+    <text x="22" y="38" class="k">04 · RESULT</text>
+    <text x="22" y="70" class="t">Structured output</text>
+    <text x="22" y="100" class="s">Per-tooth findings + chart</text>
+    <text x="22" y="122" class="s">Masks, volumes in mm³</text>
+    <text x="22" y="144" class="s">STL surfaces per structure</text>
+    <text x="22" y="166" class="s">Coverage per component</text>
+    <g transform="translate(22,188)">
+      <rect class="pill" width="92" height="24" rx="12"/><text x="46" y="17" text-anchor="middle" class="m" fill="#2DE2C4">supplied</text>
+      <rect class="pill" x="100" width="92" height="24" rx="12"/><text x="146" y="17" text-anchor="middle" class="m">not_run</text>
+      <rect class="pill" y="32" width="110" height="24" rx="12"/><text x="55" y="49" text-anchor="middle" class="m" fill="#FFC857">unavailable</text>
+      <rect class="pill" x="118" y="32" width="74" height="24" rx="12"/><text x="155" y="49" text-anchor="middle" class="m" fill="#FF7A6B">failed</text>
+    </g>
+    <text x="22" y="276" class="m" fill="#7E8BA8">partial ≠ healthy</text>
+  </g>
+
+  <!-- stage 5: review -->
+  <g transform="translate(1254,210)">
+    <rect class="card" width="282" height="230" rx="18" stroke="#2DE2C4" stroke-opacity=".55"/>
+    <text x="22" y="38" class="k">05 · CLINICIAN REVIEW</text>
+    <text x="22" y="70" class="t">Human in the loop</text>
+    <text x="22" y="100" class="s">Accept / reject, renumber,</text>
+    <text x="22" y="122" class="s">add findings, notes, evidence</text>
+    <text x="22" y="144" class="s">Revisioned saves (409 on conflict)</text>
+    <text x="22" y="166" class="s">Approval bound to a revision</text>
+    <text x="22" y="204" class="m" fill="#7E8BA8">raw AI result kept immutable</text>
+  </g>
+
+  <!-- stage 6: deliver -->
+  <g transform="translate(1254,480)">
+    <rect class="card" width="282" height="214" rx="18"/>
+    <text x="22" y="38" class="kv">06 · DELIVER</text>
+    <text x="22" y="70" class="t">Reports &amp; exports</text>
+    <text x="22" y="100" class="s">Clinician PDF (revision-pinned)</text>
+    <text x="22" y="122" class="s">Patient PDF after approval</text>
+    <text x="22" y="144" class="s">Approved JSON · STL · masks</text>
+    <text x="22" y="166" class="s">Combined multi-study bundles</text>
+    <text x="22" y="194" class="m" fill="#7E8BA8">historical reports immutable</text>
+  </g>
+
+  <!-- connectors -->
+  <g fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M314 335 H350" stroke="#2DE2C4" marker-end="url(#art)"/>
+    <path d="M564 335 C584 335 584 306 600 306" stroke="url(#flow)" marker-end="url(#ar)"/>
+    <path d="M564 335 C584 335 584 576 600 576" stroke="url(#flow)" marker-end="url(#ar)"/>
+    <path d="M904 306 C924 306 920 420 940 420" stroke="#7C8CFF" marker-end="url(#ar)"/>
+    <path d="M904 576 C924 576 920 480 940 480" stroke="#7C8CFF" marker-end="url(#ar)"/>
+    <path d="M1214 420 C1232 420 1232 325 1250 325" stroke="#2DE2C4" marker-end="url(#art)"/>
+    <path d="M1395 440 V476" stroke="#7C8CFF" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- footer band -->
+  <rect x="64" y="752" width="1472" height="88" rx="18" fill="#0D1528" stroke="#1F2C4A"/>
+  <g font-size="14.5" fill="#AEB9D3">
+    <circle cx="96" cy="796" r="5" fill="#2DE2C4"/><text x="112" y="801">Every stage writes to a durable job record</text>
+    <circle cx="486" cy="796" r="5" fill="#7C8CFF"/><text x="502" y="801">Retries replay the saved dispatch, not new settings</text>
+    <circle cx="912" cy="796" r="5" fill="#FFC857"/><text x="928" y="801">Missing model coverage stays visible to the reviewer</text>
+  </g>
+</svg>

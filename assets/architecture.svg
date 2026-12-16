@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1222"/><stop offset="1" stop-color="#070B14"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6C93"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2DE2C4"/></marker>
+    <style>
+      .c{fill:#111A2E;stroke:#263455;stroke-width:1.2}
+      .core{fill:#102233;stroke:#2DE2C4;stroke-opacity:.6;stroke-width:1.4}
+      .opt{fill:#0D1426;stroke:#2B3A5E;stroke-dasharray:5 5}
+      .n{font-weight:700;font-size:19px;fill:#EEF3FC}
+      .d{font-size:14px;fill:#9AA7C4}
+      .m{font:500 12px 'JetBrains Mono',Menlo,monospace;fill:#7E8BA8}
+      .k{font:600 12px 'JetBrains Mono',Menlo,monospace;letter-spacing:.16em;fill:#2DE2C4}
+      .g{font:600 12px 'JetBrains Mono',Menlo,monospace;letter-spacing:.16em;fill:#6C7A99}
+      .ln{fill:none;stroke:#5B6C93;stroke-width:2}
+      .lt{fill:none;stroke:#2DE2C4;stroke-width:2.2}
+    </style>
+  </defs>
+  <rect width="1600" height="820" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1599" height="819" rx="28" fill="none" stroke="#1E2A45"/>
+  <text x="64" y="76" class="k">VOXIDENT · REFERENCE DEPLOYMENT</text>
+  <text x="64" y="116" font-weight="700" font-size="32" fill="#F3F6FC">One API, two workers, shared durable storage</text>
+  <text x="64" y="146" class="d" font-size="16">Container definitions for every service below; dashed boxes are optional integrations</text>
+
+  <!-- clients -->
+  <g transform="translate(64,200)"><rect class="c" width="240" height="120" rx="16"/>
+    <text x="20" y="40" class="n">Clinician browser</text><text x="20" y="66" class="d">Review workspace</text><text x="20" y="96" class="m">OIDC · PKCE</text></g>
+  <g transform="translate(64,350)"><rect class="opt" width="240" height="120" rx="16"/>
+    <text x="20" y="40" class="n">DICOM scanner</text><text x="20" y="66" class="d">C-STORE to PACS</text><text x="20" y="96" class="m">optional</text></g>
+
+  <!-- edge -->
+  <g transform="translate(364,200)"><rect class="c" width="200" height="120" rx="16"/>
+    <text x="20" y="40" class="n">Traefik</text><text x="20" y="66" class="d">Reverse proxy, TLS</text><text x="20" y="96" class="m">ingress</text></g>
+  <g transform="translate(364,350)"><rect class="opt" width="200" height="120" rx="16"/>
+    <text x="20" y="40" class="n">Orthanc</text><text x="20" y="66" class="d">DICOMweb, webhook</text><text x="20" y="96" class="m">token-checked</text></g>
+  <g transform="translate(364,500)"><rect class="opt" width="200" height="110" rx="16"/>
+    <text x="20" y="40" class="n">OHIF viewer</text><text x="20" y="66" class="d">Optional DICOM viewer</text></g>
+
+  <!-- core -->
+  <g transform="translate(624,200)"><rect class="core" width="300" height="270" rx="18"/>
+    <text x="22" y="40" class="k">CORE</text>
+    <text x="22" y="74" class="n" font-size="22">FastAPI · /api/v1</text>
+    <text x="22" y="104" class="d">Uploads, patients &amp; studies</text>
+    <text x="22" y="126" class="d">Jobs, artifacts, reviews</text>
+    <text x="22" y="148" class="d">Reports &amp; exports</text>
+    <text x="22" y="170" class="d">Clinic tenancy &amp; audit</text>
+    <text x="22" y="192" class="d">Serves the review UI</text>
+    <text x="22" y="236" class="m">RBAC · X-Clinic-ID · revisions</text></g>
+  <g transform="translate(624,510)"><rect class="c" width="300" height="100" rx="16"/>
+    <text x="22" y="40" class="n">Keycloak</text><text x="22" y="66" class="d">Identity, realm roles (RS256 JWT)</text></g>
+
+  <!-- data -->
+  <text x="986" y="192" class="g">STATE</text>
+  <g transform="translate(984,200)"><rect class="c" width="250" height="110" rx="16"/>
+    <text x="20" y="40" class="n">PostgreSQL</text><text x="20" y="66" class="d">Jobs, reviews, audit</text><text x="20" y="92" class="m">PHI fields Fernet-encrypted</text></g>
+  <g transform="translate(984,330)"><rect class="c" width="250" height="100" rx="16"/>
+    <text x="20" y="40" class="n">Redis</text><text x="20" y="66" class="d">Celery broker / results</text></g>
+  <g transform="translate(984,450)"><rect class="c" width="250" height="110" rx="16"/>
+    <text x="20" y="40" class="n">Shared job storage</text><text x="20" y="66" class="d">Originals, masks, STL, PDFs</text><text x="20" y="92" class="m">attempt-scoped folders</text></g>
+  <g transform="translate(984,580)"><rect class="opt" width="250" height="90" rx="16"/>
+    <text x="20" y="38" class="n">MinIO</text><text x="20" y="64" class="d">Object storage utilities</text></g>
+
+  <!-- workers -->
+  <text x="1296" y="192" class="g">WORKERS</text>
+  <g transform="translate(1294,200)"><rect class="core" width="242" height="130" rx="16"/>
+    <text x="20" y="40" class="n">xray2d worker</text><text x="20" y="66" class="d">2D tooth &amp; finding models</text><text x="20" y="96" class="m">PyTorch · Mask R-CNN</text></g>
+  <g transform="translate(1294,350)"><rect class="core" width="242" height="150" rx="16"/>
+    <text x="20" y="40" class="n">cbct3d worker</text><text x="20" y="66" class="d">Teeth + anatomy</text><text x="20" y="88" class="d">segmentation, STL</text><text x="20" y="118" class="m">nnU-Net v2 · CPU/CUDA</text></g>
+  <g transform="translate(1294,520)"><rect class="opt" width="242" height="100" rx="16"/>
+    <text x="20" y="40" class="n">Triton server</text><text x="20" y="66" class="d">Optional model serving</text></g>
+
+  <!-- links -->
+  <path class="lt" d="M304 260H360" marker-end="url(#at)"/>
+  <path class="lt" d="M564 260H620" marker-end="url(#at)"/>
+  <path class="ln" d="M304 410H360" marker-end="url(#a)"/>
+  <path class="ln" d="M564 410H620" marker-end="url(#a)"/>
+  <path class="ln" d="M774 470V506" marker-end="url(#a)"/>
+  <path class="lt" d="M924 255H980" marker-end="url(#at)"/>
+  <path class="lt" d="M924 380H980" marker-end="url(#at)"/>
+  <path class="lt" d="M924 440C950 440 950 505 980 505" marker-end="url(#at)"/>
+  <path class="ln" d="M1234 380C1262 380 1262 265 1290 265" marker-end="url(#a)"/>
+  <path class="ln" d="M1234 380C1262 380 1262 425 1290 425" marker-end="url(#a)"/>
+  <path class="ln" d="M1290 450C1262 450 1262 505 1238 505" marker-end="url(#a)"/>
+
+  <g transform="translate(64,700)">
+    <rect width="1472" height="64" rx="16" fill="#0D1528" stroke="#1F2C4A"/>
+    <circle cx="30" cy="32" r="5" fill="#2DE2C4"/><text x="46" y="37" font-size="14.5" fill="#AEB9D3">Primary request path</text>
+    <rect x="250" y="25" width="26" height="14" rx="4" fill="none" stroke="#2B3A5E" stroke-dasharray="4 4"/><text x="288" y="37" font-size="14.5" fill="#AEB9D3">Optional integration</text>
+    <text x="520" y="37" font-size="14.5" fill="#AEB9D3">Workers consume separate queues (concurrency-limited) and write only to their own attempt folder</text>
+  </g>
+</svg>
