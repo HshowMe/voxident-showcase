@@ -36,17 +36,17 @@ Project Origin, Development Team & Academic Supervision
 Voxident was developed at Saint Petersburg State University (SPbU), Faculty of Mathematics and Mechanics, Saint Petersburg, Russia, as an interdisciplinary research and software development initiative combining artificial intelligence, computer vision, medical image analysis, and clinical dentistry.
 
 Founders & Development Team
-Md Mashrur Islam — Co-Founder, Technical Lead & AI Researcher.
-Hashem Bin Sumait M.A. — Co-Founder & Software Developer.
+**Md Mashrur Islam** — Co-Founder, Technical Lead & AI Researcher.
+**Hashem Bin Sumait M.A.** — Co-Founder & Lead Software Developer.
 Academic Supervisors
-Иванский Юрий Владимирович — Candidate of Physical and Mathematical Sciences, Associate Professor, Department of Economic Cybernetics.
-Lyudmila Yermolaeva — Doctor of Medical Sciences, Professor, Head of Department.
+**Yuri Ivanskiy** — Candidate of Physical and Mathematical Sciences, Associate Professor, Department of Economic Cybernetics.
+**Lyudmila Yermolaeva** — Doctor of Medical Sciences, Professor, Head of Department.
 Related Software Registrations
 
 The development team has also contributed to the development of the following registered software systems:
 
-Dental X-ray Navigator — State Registration Certificate No. 2025664428 (2025).
-3D Voyager — State Registration Certificate No. 2025663637 (2025).
+**Dental X-ray Navigator** — State Registration Certificate No. 2025664428 (2025).
+**3D Voyager** — State Registration Certificate No. 2025663637 (2025).
 Contact
 
 For academic collaboration, research inquiries, technical discussions, or project-related correspondence:
